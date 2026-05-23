@@ -1,6 +1,6 @@
 import { ButtonHTMLAttributes } from "react";
 import Image from "next/image";
-import { cn } from "@/lib/cn";
+
 export type ButtonVariant =
   | "filled"
   | "outlined"
@@ -33,13 +33,7 @@ function Button({
 }: ButtonProps) {
   return (
     <button
-      className={cn(
-        "w-full h-12.25 rounded-lg text-[14px] font-bold",
-        "relative flex items-center justify-center",
-        "disabled:bg-gray-bg disabled:text-gray-mid disabled:border-transparent",
-        VARIANT_CLASS[variant],
-        className
-      )}
+      className={`w-full h-12.25 rounded-lg text-[14px] font-bold relative flex items-center justify-center  disabled:bg-gray-bg disabled:text-gray-mid disabled:border-transparent  ${VARIANT_CLASS[variant]} ${className}`}
       {...props}
     >
       {leftIcon && (
