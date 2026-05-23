@@ -13,7 +13,7 @@ function FilterChip({ label, iconUrl, isActive, ...props }: FilterChipProps) {
       <button
         {...props}
         aria-pressed={isActive}
-        className={`text-[13px] flex-center px-3.5 py-2 rounded-full font-medium  gap-1.25 border ${isActive ? "border-foreground font-semibold text-foreground" : "border-line text-gray-dark"}`}
+        className={`text-[13px] flex-center px-3.5 py-1.75 rounded-full font-medium  gap-1.25 border ${isActive ? "border-foreground font-semibold text-foreground" : "border-line text-gray-dark"}`}
       >
         {label}
         {iconUrl && (

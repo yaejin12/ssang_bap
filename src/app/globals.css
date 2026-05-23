@@ -36,6 +36,14 @@
   src: url("/fonts/SUIT-ExtraBold.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff")
+    format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
 @keyframes slideUp {
   from {
     transform: translateY(100%);
@@ -45,11 +53,23 @@
   }
 }
 
+@keyframes bounceLogo {
+  0%,
+  20%,
+  100% {
+    transform: translateY(0);
+  }
+  10% {
+    transform: translateY(-10px);
+  }
+}
+
 @theme inline {
   --animate-slide-up: slideUp 0.3s ease-out forwards;
   --background: #ffffff;
   --foreground: #12263c;
-  --color-primary: #ff9a00;
+  /* --color-primary: #ff9a00; */
+  --color-primary: #f7b527;
   --color-primary-sub: #fff1dd;
   --color-gray-dark: #4e545e;
   --color-gray: #767676;
@@ -181,6 +201,14 @@ select::-ms-expand {
 @utility scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@utility font-gmarket {
+  font-family: "GMarketSans", sans-serif;
+}
+
+@utility animate-bounce-logo {
+  animation: bounceLogo 3s ease infinite;
 }
 
 @utility flex-center {
