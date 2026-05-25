@@ -4,7 +4,7 @@ import useSearchParam from "@/hooks/useSearchParam";
 import { Suspense } from "react";
 
 const tabsLayoutStyle =
-  "w-full h-10 flex items-center inner-padding border-b border-divider-bg";
+  "w-full h-10 flex items-center inner-padding border-b border-border-subtle";
 
 interface TabsProps {
   tabs: string[];
@@ -24,7 +24,7 @@ function TabsContainer({ tabs, paramKey = "tab" }: TabsProps) {
           key={tab}
           className={`flex-1 flex-center text-center text-sm cursor-pointer h-full ${
             tab === activeTab
-              ? "font-bold border-b-2 border-foreground"
+              ? "font-bold border-b-2 border-text-primary"
               : "font-medium text-gray"
           }`}
         >

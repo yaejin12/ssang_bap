@@ -1,8 +1,8 @@
-import Input from "@/components/Input";
 import HomeHeader from "./_components/HomeHeader";
 import GatheringItem, {
   GatheringCardProps,
 } from "@/components/Card/GatheringItem";
+import DayPicker from "@/components/DayPicker";
 const MOCK_GATHERINGS: (GatheringCardProps & { id: number })[] = [
   {
     id: 1,

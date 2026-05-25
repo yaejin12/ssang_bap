@@ -26,8 +26,8 @@ function GatheringItem({
   const { text: dateText, time, isRelative } = formatDate(date);
 
   return (
-    <li className="flex justify-between bg-white w-full border-b border-divider-bg inner-padding py-3.5 gap-4.5">
-      <div className="w-16.5 h-16.5 rounded-lg overflow-hidden relative bg-gray-bg flex-center">
+    <li className="flex justify-between bg-white w-full border-b border-border-subtle inner-padding py-4.5 gap-4.5">
+      <div className="w-16.5 h-16.5 rounded-lg overflow-hidden relative bg-border-subtle flex-center">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -37,19 +37,21 @@ function GatheringItem({
             className="object-cover"
           />
         ) : (
-          <span className="text-gray-mid text-[11px]">사진 없음</span>
+          <span className="text-text-quaternary text-[11px]">사진 없음</span>
         )}
       </div>
-      <div className="flex-1 min-w-0">
-        <h3 className="text-sub-title mb-1 leading-none truncate">
-          {restaurantName}
-        </h3>
-        <p className="text-[13px] font-normal truncate text-gray-dark">
-          {description}
-        </p>
+      <div className="flex-1 min-w-0 flex flex-col justify-between">
+        <div>
+          <h3 className="text-sub-title mb-1.5 leading-none truncate">
+            {restaurantName}
+          </h3>
+          <p className="text-[14px] font-normal truncate text-text-tertiary">
+            {description}
+          </p>
+        </div>
 
-        <div className="mt-1.25 flex items-center gap-3">
-          <div className="flex text-xs font-normal gap-1 items-center">
+        <div className="flex items-center gap-3">
+          <div className="flex font-normal gap-1 items-center">
             <Image
               src="/img/users.svg"
               alt="참가인원"
@@ -57,11 +59,11 @@ function GatheringItem({
               height={13}
               className="object-cover"
             />
-            <span className="font-(family-name:--font-roboto) font-medium text-[13px] leading-none">
+            <span className="font-roboto font-medium text-[14px] leading-none">
               {currentCount}/{maxCount}
             </span>
           </div>
-          <div className="flex text-xs font-normal text-gray items-center gap-1">
+          <div className="flex text-[13px] font-normal text-text-quaternary items-center gap-1 leading-none">
             <Image
               src="/img/calendar.svg"
               alt="기간"
@@ -72,12 +74,12 @@ function GatheringItem({
             {isRelative ? (
               <>
                 {dateText}
-                <span className="font-(family-name:--font-roboto) font-light">
+                <span className="font-roboto font-light">
                   {time}
                 </span>
               </>
             ) : (
-              <span className="font-(family-name:--font-roboto) font-light">
+              <span className="font-roboto font-light">
                 {dateText} {time}
               </span>
             )}

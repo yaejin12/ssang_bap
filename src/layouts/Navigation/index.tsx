@@ -56,7 +56,7 @@ export default function Navigation() {
                   alt={navItem.name}
                 />
                 <p
-                  className={`text-xs ${isActive ? "text-foreground font-semibold" : "text-gray font-normal"}`}
+                  className={`text-xs ${isActive ? "text-text-primary font-semibold" : "text-gray font-normal"}`}
                 >
                   {navItem.name}
                 </p>
