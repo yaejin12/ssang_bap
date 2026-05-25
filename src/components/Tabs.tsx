@@ -25,7 +25,7 @@ function TabsContainer({ tabs, paramKey = "tab" }: TabsProps) {
           className={`flex-1 flex-center text-center text-sm cursor-pointer h-full ${
             tab === activeTab
               ? "font-bold border-b-2 border-text-primary"
-              : "font-medium text-gray"
+              : "font-medium text-text-quaternary"
           }`}
         >
           <button

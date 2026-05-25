@@ -4,9 +4,9 @@ type TagVariant = "primary" | "primary-sub" | "gray" | "gray-light";
 
 const variantStyles: Record<TagVariant, string> = {
   primary: "bg-primary text-white",
-  "primary-sub": "bg-primary-sub text-primary",
-  gray: "bg-gray-dark text-white",
-  "gray-light": "bg-gray-bg text-gray-dark",
+  "primary-sub": "bg-primary-subtle text-primary",
+  gray: "bg-text-tertiary text-white",
+  "gray-light": "bg-border-subtle text-text-tertiary",
 };
 
 export interface TagProps {
