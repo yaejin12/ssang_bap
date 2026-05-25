@@ -1,9 +1,11 @@
 import { ButtonHTMLAttributes } from "react";
 import Image from "next/image";
+import { twMerge } from "tailwind-merge";
 
 export type ButtonVariant =
   | "filled"
   | "outlined"
+  | "neutral"
   | "kakao"
   | "naver"
   | "google";
@@ -11,9 +13,10 @@ export type ButtonVariant =
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   filled: "bg-primary text-white",
   outlined: "border border-primary text-primary bg-transparent",
+  neutral: "bg-transparent text-text-primary border border-border",
   kakao: "bg-[#FDE500] text-[#381E1F]",
   naver: "bg-[#03C75A] text-white",
-  google: "bg-white border border-line text-foreground",
+  google: "bg-white border border-border text-text-primary",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -33,7 +36,10 @@ function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`w-full h-12.25 rounded-lg text-[14px] font-bold relative flex items-center justify-center  disabled:bg-gray-bg disabled:text-gray-mid disabled:border-transparent  ${VARIANT_CLASS[variant]} ${className}`}
+      className={twMerge(
+        `w-full h-12.25 rounded-lg text-[14px] font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent ${VARIANT_CLASS[variant]}`,
+        className,
+      )}
       {...props}
     >
       {leftIcon && (

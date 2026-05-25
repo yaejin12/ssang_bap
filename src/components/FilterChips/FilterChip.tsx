@@ -5,15 +5,16 @@ export interface FilterChipProps extends ButtonHTMLAttributes<HTMLButtonElement>
   label: string;
   iconUrl?: string;
   isActive?: boolean;
+  shape?: "round" | "square";
 }
 
-function FilterChip({ label, iconUrl, isActive, ...props }: FilterChipProps) {
+function FilterChip({ label, iconUrl, isActive, shape = "round", ...props }: FilterChipProps) {
   return (
-    <li>
+    <li className="shrink-0">
       <button
         {...props}
         aria-pressed={isActive}
-        className={`text-[13px] flex-center px-3.5 py-1.75 rounded-full font-medium  gap-1.25 border ${isActive ? "border-foreground font-semibold text-foreground" : "border-line text-gray-dark"}`}
+        className={`whitespace-nowrap text-[13px] flex-center px-3.5 py-1.5 ${shape === "round" ? "rounded-full" : "rounded-lg"} font-medium gap-1.25 border ${isActive ? "border-text-primary font-semibold text-text-primary" : "border-border text-text-tertiary"}`}
       >
         {label}
         {iconUrl && (

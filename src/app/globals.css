@@ -65,28 +65,29 @@
 }
 
 @theme inline {
-  --background: #ffffff;
-  --foreground: #12263c;
-  /* --color-primary: #ff9a00; */
+  --animate-slide-up: slideUp 0.3s ease-out forwards;
+  /* Primary */
   --color-primary: #f7b527;
-  --color-primary-sub: #fff1dd;
-  --color-gray: #767676;
-  --color-gray-mid: #999999;
-  --color-line: #dbdbdb;
-  --color-gray-bg: #f1f1f1;
+  --color-primary-subtle: #fff4df;
+  --color-primary-emphasis: #ff7b00;
+
+  /* Text */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #222222;
+  --color-text-tertiary: #404040;
+  --color-text-quaternary: #767676;
+
+  /* Icon */
+  --color-icon: #12263c;
+
+  /* Border & Background */
+  --color-border: #dbdbdb;
+  --color-border-subtle: #f3f4f7;
   --text-xs: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  color: var(--color-text-primary);
   font-family: "SUIT", sans-serif;
   font-weight: 500;
 }
@@ -148,7 +149,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 textarea::placeholder {
-  color: #a2a2a2;
+  color: var(--color-text-quaternary);
 }
 
 select {
@@ -178,8 +179,8 @@ select::-ms-expand {
 }
 
 @utility header-layout {
-  height: calc(45px + 40px);
-  padding-top: 40px;
+  height: calc(45px + 10px);
+  padding-top: 10px;
   display: flex;
   align-items: center;
 }
@@ -190,9 +191,18 @@ select::-ms-expand {
   margin-bottom: 9px;
 }
 
+@utility text-sub-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
 @utility scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@utility font-roboto {
+  font-family: var(--font-roboto);
 }
 
 @utility font-gmarket {
