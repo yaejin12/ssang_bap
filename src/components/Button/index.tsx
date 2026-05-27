@@ -8,7 +8,8 @@ export type ButtonVariant =
   | "neutral"
   | "kakao"
   | "naver"
-  | "google";
+  | "google"
+  | "elevated";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   filled: "bg-primary text-white",
@@ -17,13 +18,14 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   kakao: "bg-[#FDE500] text-[#381E1F]",
   naver: "bg-[#03C75A] text-white",
   google: "bg-white border border-border text-text-primary",
+  elevated: "bg-white shadow-md text-text-primary",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  label?: string;
   variant?: ButtonVariant;
   leftIcon?: string;
   rightIcon?: string;
-  label: string;
 }
 
 function Button({
