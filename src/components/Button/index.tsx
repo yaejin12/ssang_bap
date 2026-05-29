@@ -10,6 +10,7 @@ export type ButtonVariant =
   | "naver"
   | "google"
   | "elevated";
+export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   filled: "bg-primary text-white",
@@ -18,18 +19,26 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   kakao: "bg-[#FDE500] text-[#381E1F]",
   naver: "bg-[#03C75A] text-white",
   google: "bg-white border border-border text-text-primary",
-  elevated: "bg-white shadow-md text-text-primary",
+  elevated: "bg-white shadow-md text-text-secondary rounded-full w-fit",
+};
+
+const SIZE_CLASS: Record<ButtonSize, string> = {
+  sm: "h-10 text-[13px]",
+  md: "h-12.25 text-[14px]",
+  lg: "h-14 text-[15px]",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
   variant?: ButtonVariant;
+  size?: ButtonSize;
   leftIcon?: string;
   rightIcon?: string;
 }
 
 function Button({
   variant = "filled",
+  size = "md",
   leftIcon,
   rightIcon,
   label,
@@ -39,7 +48,7 @@ function Button({
   return (
     <button
       className={twMerge(
-        `w-full h-12.25 rounded-lg text-[14px] font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent ${VARIANT_CLASS[variant]}`,
+        `w-full rounded-lg font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent gap-1 ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]}`,
         className,
       )}
       {...props}

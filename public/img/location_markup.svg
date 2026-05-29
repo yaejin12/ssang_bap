@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 90 90">
+  <!-- Generator: Adobe Illustrator 30.3.0, SVG Export Plug-In . SVG Version: 2.1.3 Build 182)  -->
+  <defs>
+    <style>
+      .st0 {
+        mix-blend-mode: multiply;
+        opacity: .2;
+      }
+
+      .st1 {
+        isolation: isolate;
+      }
+
+      .st2 {
+        fill: #fff;
+      }
+
+      .st3 {
+        fill: #f7b527;
+      }
+    </style>
+  </defs>
+  <g class="st1">
+    <g id="Layer_1">
+      <g>
+        <image class="st0" width="82" height="82" transform="translate(7.35 8.35) scale(.92)" xlink:href="data:image/png;base64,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"/>
+        <circle class="st2" cx="45" cy="45.08" r="34.21"/>
+      </g>
+      <circle class="st3" cx="45" cy="45.08" r="29.89"/>
+      <circle class="st2" cx="45" cy="45.08" r="9.23"/>
+    </g>
+  </g>
+</svg>
