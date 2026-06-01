@@ -67,6 +67,7 @@ export default function LoginPage() {
             variant={variant}
             label={label}
             leftIcon={icon}
+            size="md"
             onClick={() => handlerSocialLogin(href)}
             // href={href}
           />

@@ -37,7 +37,7 @@ function GatheringItem({
             className="object-cover"
           />
         ) : (
-          <span className="text-text-quaternary text-[11px]">사진 없음</span>
+          <span className="text-text-quaternary text-[11px]">이미지 미제공</span>
         )}
       </div>
       <div className="flex-1 min-w-0 flex flex-col justify-between">
