@@ -1,9 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Map, useKakaoLoader } from "react-kakao-maps-sdk";
 import MapControls from "./MapControls";
 import RestaurantMarker from "./RestaurantMarker";
+import Button from "../Button";
+import IconButton from "../Button/IconButton";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/store";
+import {
+  appendRestaurants,
+  setHasNextPage,
+  setNextPageToken,
+  setRestaurants,
+} from "@/store/slices/restaurantSlice";
 
 const DEFAULT_CENTER = { lat: 37.5665, lng: 126.978 };
 
@@ -15,61 +26,52 @@ interface RestaurantMarker {
 }
 
 export default function MapView() {
+  // 상태관리
+  const dispatch = useDispatch();
+  const restaurants = useSelector((state: RootState) => state.restaurant.list);
+  const hasNextPage = useSelector(
+    (state: RootState) => state.restaurant.hasNextPage,
+  );
+
   const [loading, error] = useKakaoLoader({
     appkey: process.env.NEXT_PUBLIC_KAKAO_MAP_API_KEY!,
     libraries: ["services"],
   });
   const [center, setCenter] = useState(DEFAULT_CENTER);
-  const [restaurants, setRestaurants] = useState<RestaurantMarker[]>([]);
-  const [hasNextPage, setHasNextPage] = useState(false); // 더보기 버튼 노출 여부
+  const nextPageToken = useSelector(
+    (state: RootState) => state.restaurant.nextPageToken,
+  );
 
-  const paginationRef = useRef<kakao.maps.Pagination | null>(null); // nextPage() 호출용
-  const isAppendingRef = useRef(false); // 더보기 여부 — 콜백이 재사용되므로 append/replace 구분
-
-  // categorySearch 콜백 — 새 검색/더보기 모두 재사용
-  const handleSearchResult = (
-    result: kakao.maps.services.PlacesSearchResult,
-    status: kakao.maps.services.Status,
-    pagination: kakao.maps.Pagination,
-  ) => {
-    if (status !== kakao.maps.services.Status.OK) return;
-
-    paginationRef.current = pagination;
-    setHasNextPage(pagination.hasNextPage);
-
-    const mapped = result.map((place) => ({
-      id: place.id,
-      name: place.place_name,
-      lat: Number(place.y),
-      lng: Number(place.x),
-    }));
-
-    if (isAppendingRef.current) {
-      isAppendingRef.current = false;
-      setRestaurants((prev) => [...prev, ...mapped]);
-    } else {
-      setRestaurants(mapped);
-    }
+  // 이 지역 검색
+  const searchNearbyRestaurants = async (lat: number, lng: number) => {
+    try {
+      const response = await fetch(`/api/places/nearby?lat=${lat}&lng=${lng}`);
+      const data = await response.json();
+      if (data.results) {
+        dispatch(setRestaurants(data.results));
+        dispatch(setHasNextPage(!!data.nextPageToken));
+        dispatch(setNextPageToken(data.nextPageToken ?? null));
+      }
+    } catch (error) {}
   };
 
-  // 마운트, 버튼 클릭, 위치 이동 모두 이걸 호출
-  const searchNearbyRestaurants = (lat: number, lng: number) => {
-    isAppendingRef.current = false;
-    const places = new kakao.maps.services.Places();
-    places.categorySearch("FD6", handleSearchResult, {
-      location: new kakao.maps.LatLng(lat, lng),
-      radius: 500,
-    });
+  // 더보기
+  const onMoreSearch = async () => {
+    if (!nextPageToken) return;
+    try {
+      const response = await fetch(
+        `/api/places/nearby?lat=${center.lat}&lng=${center.lng}&pageToken=${nextPageToken}`,
+      );
+      const data = await response.json();
+      if (data.results) {
+        dispatch(appendRestaurants(data.results));
+        dispatch(setHasNextPage(!!data.nextPageToken));
+        dispatch(setNextPageToken(data.nextPageToken ?? null));
+      }
+    } catch (error) {}
   };
 
-  // 다음 페이지 로드
-  const onMoreSearch = () => {
-    if (!paginationRef.current?.hasNextPage) return;
-    isAppendingRef.current = true;
-    paginationRef.current.nextPage();
-  };
-
-  // GPS로 현재 위치를 가져와 center 갱신 후 주변 검색
+  // GPS로 현재 내 위치를 가져와 center 갱신 후 주변 검색
   const handleCurrentLocation = () => {
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
@@ -96,12 +98,24 @@ export default function MapView() {
 
   return (
     <div className="relative w-full h-full">
-      <MapControls
-        onSearch={() => searchNearbyRestaurants(center.lat, center.lng)}
-        onMoreSearch={onMoreSearch}
-        onCurrentLocation={handleCurrentLocation}
-        hasNextPage={hasNextPage}
-      />
+      <motion.div
+        className="absolute z-50 bottom-26.5 right-4 flex justify-between items-end w-[calc(100%-32px)]"
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
+      >
+        <MapControls
+          onSearch={() => searchNearbyRestaurants(center.lat, center.lng)}
+          onMoreSearch={onMoreSearch}
+          onCurrentLocation={handleCurrentLocation}
+          hasNextPage={hasNextPage}
+        />
+        <IconButton
+          src="/img/list.svg"
+          size={14}
+          className="shadow-md h-9.5 w-9.5 rounded-md bg-white"
+        />
+      </motion.div>
       <Map
         center={center}
         onDragEnd={handleDragEnd}

@@ -15,30 +15,12 @@ export default function MapControls({
   hasNextPage,
 }: MapControlsProps) {
   return (
-    <div className="absolute z-50 bottom-26.5 right-4 flex flex-col justify-between items-end gap-1.5">
-      <Button
-        label="내 위치"
-        variant="elevated"
-        size="sm"
-        className="font-medium px-4 py-0"
-        onClick={onCurrentLocation}
-      />
+    <div className="flex flex-col flex-1 justify-between items-start gap-1.5">
+      <Button label="내 위치" variant="map" onClick={onCurrentLocation} />
       {hasNextPage && (
-        <Button
-          label="맛집 더보기"
-          variant="elevated"
-          size="sm"
-          className="font-medium px-4 py-0"
-          onClick={onMoreSearch}
-        />
+        <Button label="맛집 더보기" variant="map" onClick={onMoreSearch} />
       )}
-      <Button
-        label="이 지역에서 검색"
-        variant="elevated"
-        size="sm"
-        className="font-medium px-4 py-0"
-        onClick={onSearch}
-      />
+      <Button label="이 지역에서 검색" variant="map" onClick={onSearch} />
     </div>
   );
 }

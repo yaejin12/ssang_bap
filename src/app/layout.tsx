@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/layouts/Navigation";
+import StoreProvider from "@/store/StoreProvider";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -25,7 +26,9 @@ export default function RootLayout({
       className={`${roboto.variable} min-h-screen antialiased bg-[#f5f5f5]`}
     >
       <body className="flex flex-col w-full min-h-screen bg-white">
-        <main className="flex-1">{children}</main>
+        <StoreProvider>
+          <main className="flex-1">{children}</main>
+        </StoreProvider>
         <Navigation />
       </body>
     </html>
