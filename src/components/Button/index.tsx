@@ -9,7 +9,7 @@ export type ButtonVariant =
   | "kakao"
   | "naver"
   | "google"
-  | "elevated";
+  | "map";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
@@ -19,12 +19,12 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   kakao: "bg-[#FDE500] text-[#381E1F]",
   naver: "bg-[#03C75A] text-white",
   google: "bg-white border border-border text-text-primary",
-  elevated: "bg-white shadow-md text-text-secondary rounded-full w-fit",
+  map: "bg-white shadow-md text-text-secondary rounded-full w-fit h-9.5 text-[12px] font-medium px-3.5 py-0",
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
   sm: "h-10 text-[13px]",
-  md: "h-12.25 text-[14px]",
+  md: "h-[49px] text-[14px]",
   lg: "h-14 text-[15px]",
 };
 
@@ -38,7 +38,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 function Button({
   variant = "filled",
-  size = "md",
+  size,
   leftIcon,
   rightIcon,
   label,
@@ -48,7 +48,7 @@ function Button({
   return (
     <button
       className={twMerge(
-        `w-full rounded-lg font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent gap-1 ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]}`,
+        `w-full rounded-lg font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent cursor-pointer disabled:cursor-not-allowed gap-1 ${VARIANT_CLASS[variant]} ${size ? SIZE_CLASS[size] : ""}`,
         className,
       )}
       {...props}
