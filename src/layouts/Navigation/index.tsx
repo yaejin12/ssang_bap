@@ -16,12 +16,12 @@ const navigationList = [
     activeIcon: "/img/nav_around_active.svg",
     href: "/around",
   },
-  {
-    name: "채팅",
-    icon: "/img/nav_chat.svg",
-    activeIcon: "/img/nav_chat_active.svg",
-    href: "/chat",
-  },
+  // {
+  //   name: "채팅",
+  //   icon: "/img/nav_chat.svg",
+  //   activeIcon: "/img/nav_chat_active.svg",
+  //   href: "/chat",
+  // },
   {
     name: "마이페이지",
     icon: "/img/nav_mypage.svg",
