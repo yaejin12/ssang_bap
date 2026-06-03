@@ -1,4 +1,4 @@
-import { ButtonHTMLAttributes } from "react";
+import { ButtonHTMLAttributes, ReactNode } from "react";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
@@ -34,6 +34,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
   leftIcon?: string;
   rightIcon?: string;
+  children?: ReactNode;
 }
 
 function Button({
@@ -42,6 +43,7 @@ function Button({
   leftIcon,
   rightIcon,
   label,
+  children,
   className = "",
   ...props
 }: ButtonProps) {
@@ -63,6 +65,7 @@ function Button({
         />
       )}
       {label}
+      {children}
       {rightIcon && <Image src={rightIcon} alt="" width={19} height={19} />}
     </button>
   );
