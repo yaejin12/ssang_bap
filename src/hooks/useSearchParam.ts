@@ -8,16 +8,26 @@ function useSearchParam(paramKey: string, defaultValue: string) {
   const searchParams = useSearchParams();
   const value = searchParams.get(paramKey) ?? defaultValue;
 
-  const setValue = useCallback(
+  const buildUrl = useCallback(
     (newValue: string) => {
       const params = new URLSearchParams(searchParams.toString());
       params.set(paramKey, newValue);
-      router.replace(`${pathname}?${params.toString()}`);
+      return `${pathname}?${params.toString()}`;
     },
-    [searchParams, pathname, router, paramKey],
+    [searchParams, pathname, paramKey],
   );
 
-  return { value, setValue };
+  const setValue = useCallback(
+    (newValue: string) => router.replace(buildUrl(newValue)),
+    [router, buildUrl],
+  );
+
+  const pushValue = useCallback(
+    (newValue: string) => router.push(buildUrl(newValue)),
+    [router, buildUrl],
+  );
+
+  return { value, setValue, pushValue };
 }
 
 export default useSearchParam;

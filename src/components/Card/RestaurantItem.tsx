@@ -4,12 +4,12 @@ import Link from "next/link";
 import IconButton from "@/components/Button/IconButton";
 
 interface RestaurantItemProps {
-  id: number;
+  id: string;
   restaurantName: string;
   onMore: () => void;
-  imgSrc?: string;
-  rating?: number;
-  reviewCount?: number;
+  imgSrc?: string | null;
+  rating?: number | null;
+  reviewCount?: number | null;
 }
 
 function RestaurantItem({
@@ -27,7 +27,7 @@ function RestaurantItem({
           {imgSrc ? (
             <Image src={imgSrc} alt="" fill className="object-cover" />
           ) : (
-            <span className="text-text-quaternary text-[11px]">
+            <span className="text-text-quaternary text-[10px]">
               이미지 미제공
             </span>
           )}
