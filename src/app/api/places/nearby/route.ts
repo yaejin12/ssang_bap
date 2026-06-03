@@ -98,34 +98,8 @@ export async function GET(req: NextRequest) {
   const roundedLng = roundCoord(lng);
 
   try {
-    // 더보기 요청이 아닐 때만 캐시 확인
-    if (!pageToken) {
-      const cached = await prisma.restaurant.findMany({
-        where: {
-          lat: { gte: roundedLat - 0.01, lte: roundedLat + 0.01 },
-          lng: { gte: roundedLng - 0.01, lte: roundedLng + 0.01 },
-        },
-        select: {
-          id: true,
-          place_id: true,
-          name: true,
-          lat: true,
-          lng: true,
-          address: true,
-          rating: true,
-          user_ratings_total: true,
-          price_level: true,
-          types: true,
-          photo_url: true,
-        },
-      });
-
-      if (cached.length > 0) {
-        console.log(`[places/nearby] DB 캐시 반환 - ${cached.length}개`);
-        const serialized = cached.map((r) => ({ ...r, id: r.id.toString() }));
-        return NextResponse.json({ results: serialized, nextPageToken: null });
-      }
-    }
+    // TODO: DB 캐시 체크 (roundCoord 기반) — 페이지네이션 작업 시 함께 처리
+    // if (!pageToken) { ... }
 
     const { places, nextPageToken } = await fetchNearbyFromGoogle(
       lat,
