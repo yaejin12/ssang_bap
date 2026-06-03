@@ -21,7 +21,7 @@ function HomeHeader() {
             가산동
           </p>
         </div>
-        <IconButton icon="search" />
+        <IconButton src="/img/search.svg" alt="검색" />
       </div>
       {/* 탭 */}
       <Tabs tabs={["전체", "모집중", "모집마감"]} />

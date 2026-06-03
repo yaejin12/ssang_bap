@@ -14,7 +14,7 @@ export default function Page() {
 
   return (
     <div>
-      <Button label={"로그아웃"} onClick={handlerLogout} />
+      <Button label={"로그아웃"} onClick={handlerLogout} size="md" />
     </div>
   );
 }

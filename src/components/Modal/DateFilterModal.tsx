@@ -69,8 +69,8 @@ function DateFilterModal({
           </ul>
         </div>
         <div className="flex gap-1.5">
-          <Button label="초기화" variant="neutral" className="w-45" />
-          <Button label="적용하기" />
+          <Button label="초기화" variant="neutral" className="w-45" size="md" />
+          <Button label="적용하기" size="md" />
         </div>
       </div>
     </Modal>

@@ -14,7 +14,7 @@ function FilterChip({ label, iconUrl, isActive, shape = "round", ...props }: Fil
       <button
         {...props}
         aria-pressed={isActive}
-        className={`whitespace-nowrap text-[13px] flex-center px-3.5 py-1.5 ${shape === "round" ? "rounded-full" : "rounded-lg"} font-medium gap-1.25 border ${isActive ? "border-text-primary font-semibold text-text-primary" : "border-border text-text-tertiary"}`}
+        className={`whitespace-nowrap text-[13px] flex-center px-3.5 py-1.5 ${shape === "round" ? "rounded-full" : "rounded-lg"} font-medium gap-1.25 border ${isActive ? "border-text-quaternary font-semibold text-text-primary" : "border-border text-text-tertiary"}`}
       >
         {label}
         {iconUrl && (

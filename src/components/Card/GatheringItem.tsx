@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Tag from "../Tag";
 import { formatDate } from "@/utils/date";
 
 export interface GatheringCardProps {
@@ -37,7 +36,9 @@ function GatheringItem({
             className="object-cover"
           />
         ) : (
-          <span className="text-text-quaternary text-[11px]">사진 없음</span>
+          <span className="text-text-quaternary text-[10px]">
+            이미지 미제공
+          </span>
         )}
       </div>
       <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -74,9 +75,7 @@ function GatheringItem({
             {isRelative ? (
               <>
                 {dateText}
-                <span className="font-roboto font-light">
-                  {time}
-                </span>
+                <span className="font-roboto font-light">{time}</span>
               </>
             ) : (
               <span className="font-roboto font-light">

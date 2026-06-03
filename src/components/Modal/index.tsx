@@ -47,12 +47,13 @@ function Modal({ isOpen, onClose, title, children }: ModalProps) {
           >
             <div className="h-13 flex items-center justify-between">
               {title ? (
-                <h2 className="text-base font-extrabold">{title}</h2>
+                <h2 className="text-[15px] font-bold">{title}</h2>
               ) : (
                 <span />
               )}
               <IconButton
-                icon="close"
+                src="/img/close.svg"
+                alt="닫기"
                 size={15}
                 type="button"
                 onClick={onClose}
