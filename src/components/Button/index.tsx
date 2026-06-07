@@ -50,7 +50,7 @@ function Button({
   return (
     <button
       className={twMerge(
-        `w-full rounded-lg font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent cursor-pointer disabled:cursor-not-allowed gap-1 ${VARIANT_CLASS[variant]} ${size ? SIZE_CLASS[size] : ""}`,
+        `w-full rounded-lg font-bold relative flex items-center justify-center disabled:bg-border disabled:text-text-quaternary disabled:border-transparent cursor-pointer disabled:cursor-not-allowed gap-1 select-none ${VARIANT_CLASS[variant]} ${size ? SIZE_CLASS[size] : ""}`,
         className,
       )}
       {...props}

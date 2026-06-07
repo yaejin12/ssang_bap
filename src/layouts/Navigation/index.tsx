@@ -30,15 +30,20 @@ const navigationList = [
   },
 ];
 
-const HIDDEN_PATHS = ["/login"];
+const REMOVED_PATHS = ["/login"];
+const SLIDE_HIDDEN_PATHS = ["/create-gathering"];
 
 export default function Navigation() {
   const pathname = usePathname();
 
-  if (HIDDEN_PATHS.includes(pathname)) return null;
+  if (REMOVED_PATHS.includes(pathname)) return null;
+
+  const isHidden = SLIDE_HIDDEN_PATHS.some((path) => pathname.startsWith(path));
 
   return (
-    <nav className="flex items-center inner-padding pb-8 pt-4 bg-white fixed z-9999 bottom-0 left-0 right-0">
+    <nav
+      className={`flex items-center inner-padding pb-8 pt-4 bg-white fixed z-9999 bottom-0 left-0 right-0 transition-transform duration-300 ${isHidden ? "translate-y-full" : "translate-y-0"}`}
+    >
       <ul className="flex w-full">
         {navigationList.map((navItem) => {
           const isActive = pathname === navItem.href;

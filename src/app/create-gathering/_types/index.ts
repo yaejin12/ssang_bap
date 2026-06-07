@@ -1,0 +1,20 @@
+export type RestaurantValue = {
+  placeId: string;
+  name: string;
+};
+
+export type GatheringFormValues = {
+  restaurant: RestaurantValue | null;
+  intro: string;
+  date: Date | undefined;
+  time: string;
+  headcount: number;
+};
+
+export type StepHeaderContent = { title: string; sub: string };
+
+export type SearchResult = {
+  placeId: string;
+  name: string;
+  address: string;
+};

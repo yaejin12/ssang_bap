@@ -1,27 +1,29 @@
 "use client";
 import RestaurantItem from "@/components/Card/RestaurantItem";
 import RestaurantItemSkeleton from "@/components/Card/RestaurantItemSkeleton";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ActionModal, { Action } from "@/components/Modal/ActionModal";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 import useSearchParam from "@/hooks/useSearchParam";
-import { useRestaurantSearch } from "@/hooks/useRestaurantSearch";
+import { useNearbyRestaurants } from "@/hooks/useNearbyRestaurants";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { useRouter } from "next/navigation";
 
 function RestaurantList() {
   // 상태관리 ====
+  const router = useRouter();
   const {
     searchNearby,
     handleCurrentLocation,
     onSearchMore,
     hasNextPage,
     isLoading,
-  } = useRestaurantSearch();
+  } = useNearbyRestaurants();
   const observerRef = useIntersectionObserver(onSearchMore, hasNextPage, {
     threshold: 0.5,
   });
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  // const [isMoreOpen, setIsMoreOpen] = useState(false);
   const restaurants = useSelector((state: RootState) => state.restaurant.list); //식당 리스트
   const reduxCenter = useSelector(
     (state: RootState) => state.restaurant.center,
@@ -39,12 +41,12 @@ function RestaurantList() {
   // 함수 ====
 
   // 더보기 버튼 클릭 시 모달 오픈
-  const onMore = (id: string, name: string) => {
+  const onMore = useCallback((id: string, name: string) => {
     setSelectedRestaurant({ id, name });
-    setIsMoreOpen(true);
-  };
+    // setIsMoreOpen(true);
+  }, []);
 
-  const onMakeGroup = () => {};
+  const onMakeGroup = () => router.push("/create-gathering");
   const onLikeRestaurant = () => {};
   // useEffect ====
   useEffect(() => {
@@ -73,7 +75,7 @@ function RestaurantList() {
             rating={restaurant.rating}
             reviewCount={restaurant.user_ratings_total}
             imgSrc={restaurant.photo_url}
-            onMore={() => onMore(restaurant.id, restaurant.name)}
+            onMore={onMore}
           />
         ))}
         {isLoading &&
@@ -83,8 +85,8 @@ function RestaurantList() {
         <li className="h-2" ref={observerRef} />
       </ul>
       <ActionModal
-        isOpen={isMoreOpen}
-        onClose={() => setIsMoreOpen(false)}
+        isOpen={!!selectedRestaurant}
+        onClose={() => setSelectedRestaurant(null)}
         title={selectedRestaurant?.name ?? ""}
         actions={Restaurant_More_OPTIONS.map((option) => ({
           label: option.label,

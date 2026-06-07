@@ -14,7 +14,7 @@ import {
 
 const DEFAULT_CENTER = { lat: 37.5665, lng: 126.978 };
 
-export function useRestaurantSearch() {
+export function useNearbyRestaurants() {
   // 상태관리 ====
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();

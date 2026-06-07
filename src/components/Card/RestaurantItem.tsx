@@ -2,11 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import IconButton from "@/components/Button/IconButton";
+import { memo } from "react";
 
 interface RestaurantItemProps {
   id: string;
   restaurantName: string;
-  onMore: () => void;
+  onMore?: (id: string, name: string) => void;
   imgSrc?: string | null;
   rating?: number | null;
   reviewCount?: number | null;
@@ -25,7 +26,13 @@ function RestaurantItem({
       <Link href={`/around/${id}`} className="block w-full">
         <div className="w-full h-41.25 rounded-lg bg-border-subtle overflow-hidden relative flex justify-center items-center">
           {imgSrc ? (
-            <Image src={imgSrc} alt="" fill className="object-cover" />
+            <Image
+              src={imgSrc}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="calc(50vw - 24px)"
+            />
           ) : (
             <span className="text-text-quaternary text-[10px]">
               이미지 미제공
@@ -58,10 +65,10 @@ function RestaurantItem({
         size={20}
         type="button"
         className="absolute right-0 bottom-6.75"
-        onClick={onMore}
+        onClick={() => onMore && onMore(id, restaurantName)}
       />
     </li>
   );
 }
 
-export default RestaurantItem;
+export default memo(RestaurantItem);

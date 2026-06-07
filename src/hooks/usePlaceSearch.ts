@@ -1,0 +1,27 @@
+import { useState } from "react";
+import { SearchResult } from "@/app/create-gathering/_types";
+
+// API 연동 전 임시 목 데이터
+const MOCK_RESULTS: SearchResult[] = [
+  { placeId: "1", name: "맛있는 식당", address: "서울시 강남구 테헤란로 123" },
+  { placeId: "2", name: "좋은 레스토랑", address: "서울시 서초구 반포동 456-78" },
+  { placeId: "3", name: "우리 동네 밥집", address: "서울시 마포구 홍대입구역 2번 출구 앞 골목" },
+  { placeId: "4", name: "분위기 좋은 카페", address: "서울시 용산구 이태원로 99" },
+];
+
+export function usePlaceSearch() {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<SearchResult[]>([]);
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    // TODO: debounce + API 호출로 교체
+    setResults(value ? MOCK_RESULTS : []);
+  };
+
+  const close = () => {
+    setQuery("");
+  };
+
+  return { query, results, handleQueryChange, close };
+}
