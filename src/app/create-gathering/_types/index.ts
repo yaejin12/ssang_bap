@@ -1,6 +1,8 @@
 export type RestaurantValue = {
   placeId: string;
   name: string;
+  lat: number;
+  lng: number;
 };
 
 export type GatheringFormValues = {
@@ -17,4 +19,6 @@ export type SearchResult = {
   placeId: string;
   name: string;
   address: string;
+  lat: number;
+  lng: number;
 };

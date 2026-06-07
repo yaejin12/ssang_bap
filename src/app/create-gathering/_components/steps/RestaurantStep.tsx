@@ -4,6 +4,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { GatheringFormValues, SearchResult } from "../../_types";
 import { usePlaceSearch } from "@/hooks/usePlaceSearch";
 import PlaceSearchItem from "@/components/PlaceSearchItem";
+import MiniMap from "@/components/Map/MiniMap";
 
 function RestaurantStep() {
   const { setValue, control } = useFormContext<GatheringFormValues>();
@@ -13,7 +14,12 @@ function RestaurantStep() {
   const handleSelect = (result: SearchResult) => {
     setValue(
       "restaurant",
-      { placeId: result.placeId, name: result.name },
+      {
+        placeId: result.placeId,
+        name: result.name,
+        lat: result.lat,
+        lng: result.lng,
+      },
       { shouldValidate: true },
     );
     close();
@@ -29,7 +35,7 @@ function RestaurantStep() {
       {restaurant ? (
         <div className="rounded-[10px] border border-border overflow-hidden">
           <div className="h-12 px-4 flex items-center justify-between bg-white">
-            <span className="text-[12px] font-bold text-text-primary">
+            <span className="text-[13px] font-bold text-text-primary">
               {restaurant.name}
             </span>
             <button type="button" onClick={handleClear}>
@@ -41,8 +47,11 @@ function RestaurantStep() {
               />
             </button>
           </div>
-          {/* TODO: MapView 연동 */}
-          <div className="animate-expand-down bg-border-subtle" />
+          <MiniMap
+            lat={restaurant.lat}
+            lng={restaurant.lng}
+            name={restaurant.name}
+          />
         </div>
       ) : (
         <div className="relative group">

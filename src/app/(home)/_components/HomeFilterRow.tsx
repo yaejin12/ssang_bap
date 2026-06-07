@@ -76,10 +76,7 @@ function HomeFilterRowInner() {
           isActive={!!selectedDate}
           onClick={() => setIsDateOpen(true)}
         />
-        <FilterChip
-          label="인원"
-          onClick={() => setIsDateOpen(true)}
-        />
+        <FilterChip label="인원" onClick={() => setIsDateOpen(true)} />
       </ul>
       <SortModal
         isOpen={isSortOpen}
@@ -101,7 +98,7 @@ function HomeFilterRowInner() {
 
 function HomeFilterRow() {
   return (
-    <Suspense fallback={<div className="h-[50px]" />}>
+    <Suspense fallback={<div className="h-12.5" />}>
       <HomeFilterRowInner />
     </Suspense>
   );
