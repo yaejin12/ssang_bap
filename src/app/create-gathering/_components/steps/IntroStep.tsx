@@ -18,7 +18,7 @@ function IntroStep() {
         </p>
         {date && time && headcount && (
           <p className="text-[12px] text-text-quaternary">
-            {formatSummaryDate(date, time)} · {headcount}
+            {formatSummaryDate(date, time)} · {headcount}명
           </p>
         )}
       </div>

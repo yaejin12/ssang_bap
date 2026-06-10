@@ -27,7 +27,7 @@ export default function RootLayout({
     >
       <body className="flex flex-col w-full min-h-screen bg-white">
         <StoreProvider>
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 min-w-0">{children}</main>
         </StoreProvider>
         <Navigation />
       </body>

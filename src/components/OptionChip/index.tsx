@@ -18,7 +18,7 @@ const OptionChip = forwardRef<HTMLInputElement, OptionChipProps>(
     const id = externalId ?? generatedId;
 
     return (
-      <li className="shrink-0">
+      <li className="shrink-0 relative">
         <input
           ref={ref}
           type="radio"

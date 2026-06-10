@@ -18,7 +18,7 @@ function HeadcountStep({}: Props) {
             key={option}
             {...register("headcount", { required: true })}
             value={option}
-            label={option}
+            label={`${option}명`}
             shape="square"
             className="font-roboto px-3.5"
           />

@@ -34,10 +34,10 @@ export default function GatheringForm() {
   const header = STEP_HEADERS[currentStep];
   return (
     <FormProvider {...methods}>
-      <div className="pt-13.75 flex flex-col justify-between h-dvh">
+      <div className="pt-13.75 flex flex-col justify-between h-dvh w-full">
         <StepIndicator currentStep={currentStep} />
 
-        <div className="flex flex-col gap-1 flex-1 px-8">
+        <div className="flex flex-col gap-1 flex-1 px-8 overflow-x-hidden min-w-0">
           <StepHeader {...header} />
           {currentStep === 1 && <DateStep />}
           {(currentStep === 2 || currentStep === 3) && <HeadcountStep />}
