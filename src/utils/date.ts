@@ -1,3 +1,13 @@
+const DAY_LABELS = ["일", "월", "화", "수", "목", "금", "토"] as const;
+
+export function formatSummaryDate(date: Date, time: string): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  const day = DAY_LABELS[date.getDay()];
+  return `${y}. ${m}. ${d}(${day}) ${time}`;
+}
+
 export interface FormattedDate {
   text: string;
   time: string;

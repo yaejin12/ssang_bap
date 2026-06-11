@@ -4,15 +4,9 @@ import { useState } from "react";
 import Modal from ".";
 import DayPicker from "@/components/DayPicker";
 import Button from "../Button";
-import FilterChip from "../FilterChips/FilterChip";
+import OptionChip from "../OptionChip";
 
-const TIME_OPTIONS = Array.from({ length: 15 }, (_, i) => {
-  const hour = i + 9;
-  if (hour < 12) return `오전 ${hour}시`;
-  if (hour === 12) return `오후 12시`;
-  return `오후 ${hour - 12}시`;
-});
-const PEOPLE_OPTIONS = Array.from({ length: 8 }, (_, i) => `${i + 1}명`);
+import { TIME_OPTIONS, PEOPLE_OPTIONS } from "@/constants";
 
 interface DateFilterModalProps {
   isOpen: boolean;
@@ -41,29 +35,38 @@ function DateFilterModal({
         <DayPicker selected={selectedDate} onSelect={handleSelect} />
         <div>
           <div className="text-sub-title">시간</div>
-          <ul className="flex gap-2 mt-2 overflow-x-auto scrollbar-hide">
+          <ul
+            role="radiogroup"
+            className="flex gap-1 mt-2 overflow-x-auto scrollbar-hide"
+          >
             {TIME_OPTIONS.map((time) => (
-              <FilterChip
+              <OptionChip
                 key={time}
+                name="filter-time"
+                value={time}
                 label={time}
                 shape="square"
-                isActive={selectedTime === time}
-                onClick={() => setSelectedTime(time)}
+                checked={selectedTime === time}
+                onChange={() => setSelectedTime(time)}
               />
             ))}
           </ul>
         </div>
-
         <div>
           <div className="text-sub-title">인원</div>
-          <ul className="flex gap-2 mt-2 overflow-x-auto scrollbar-hide">
+          <ul
+            role="radiogroup"
+            className="flex gap-2 mt-2 overflow-x-auto scrollbar-hide"
+          >
             {PEOPLE_OPTIONS.map((people) => (
-              <FilterChip
+              <OptionChip
                 key={people}
+                name="filter-people"
+                value={people}
                 label={people}
                 shape="square"
-                isActive={selectedPeople === people}
-                onClick={() => setSelectedPeople(people)}
+                checked={selectedPeople === people}
+                onChange={() => setSelectedPeople(people)}
               />
             ))}
           </ul>

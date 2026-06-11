@@ -9,7 +9,7 @@ import useSearchParam from "@/hooks/useSearchParam";
 import IconButton from "../Button/IconButton";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { useRestaurantSearch } from "@/hooks/useRestaurantSearch";
+import { useNearbyRestaurants } from "@/hooks/useNearbyRestaurants";
 
 export default function MapView() {
   const restaurants = useSelector((state: RootState) => state.restaurant.list);
@@ -29,7 +29,7 @@ export default function MapView() {
     handleCurrentLocation,
     canLoadMore,
     isLoading,
-  } = useRestaurantSearch();
+  } = useNearbyRestaurants();
 
   const onListView = () => pushValue("list");
 
