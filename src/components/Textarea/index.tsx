@@ -10,7 +10,7 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 
 function Textarea({ variant, error, className = "", ...rest }: TextareaProps) {
   const colorClass = error
-    ? "border-[#FF616D] bg-white"
+    ? "border-error bg-white"
     : variant === "filled"
       ? "bg-border-subtle border-transparent focus:border-text-secondary focus:bg-white"
       : "bg-white border-border focus:border-text-secondary";
@@ -23,9 +23,7 @@ function Textarea({ variant, error, className = "", ...rest }: TextareaProps) {
           ${colorClass} ${className}`}
         {...rest}
       />
-      {error && (
-        <p className="mt-1 pl-1.5 text-[12px] text-[#FF616D]">{error}</p>
-      )}
+      {error && <p className="mt-1 pl-1.5 text-[12px] text-error">{error}</p>}
     </div>
   );
 }

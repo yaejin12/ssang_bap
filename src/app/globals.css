@@ -105,6 +105,9 @@
   --color-primary-subtle: #fff4df;
   --color-primary-emphasis: #ff7b00;
 
+  /* Status */
+  --color-error: #ff4d4f;
+
   /* Text */
   --color-text-primary: #1a1a1a;
   --color-text-secondary: #222222;
