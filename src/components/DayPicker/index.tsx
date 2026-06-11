@@ -9,9 +9,9 @@ export interface DayPickerProps {
   onSelect: (date: Date | undefined) => void;
 }
 
-const TODAY = new Date();
-
 export default function DayPicker({ selected, onSelect }: DayPickerProps) {
+  const today = new Date();
+
   return (
     <div className="bg-white">
       <ReactDayPicker
@@ -19,8 +19,8 @@ export default function DayPicker({ selected, onSelect }: DayPickerProps) {
         selected={selected}
         onSelect={onSelect}
         locale={ko}
-        disabled={{ before: TODAY }}
-        startMonth={TODAY}
+        disabled={{ before: today }}
+        startMonth={today}
         formatters={{
           formatCaption: (date) => {
             const year = date.getFullYear();

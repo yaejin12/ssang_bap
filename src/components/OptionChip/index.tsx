@@ -32,6 +32,7 @@ const OptionChip = forwardRef<HTMLInputElement, OptionChipProps>(
             px-3 py-1.75 ${shape === "round" ? "rounded-full" : "rounded-md"}
             outline-default
             peer-checked:font-semibold peer-checked:border-primary peer-checked:text-primary-emphasis peer-checked:bg-primary-subtle
+            peer-disabled:cursor-not-allowed peer-disabled:bg-border-subtle peer-disabled:text-text-quaternary peer-disabled:border-transparent
             ${className}`}
         >
           {label}
