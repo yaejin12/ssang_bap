@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import restaurantReducer from "./slices/restaurantSlice";
-
+import gatheringReducer from "./slices/gatheringSlice";
 export const store = configureStore({
   reducer: {
     restaurant: restaurantReducer,
+    gathering: gatheringReducer,
   },
 });
 

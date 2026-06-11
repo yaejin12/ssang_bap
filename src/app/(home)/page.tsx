@@ -1,8 +1,8 @@
 import HomeHeader from "./_components/HomeHeader";
+import GatheringCompleteModal from "./_components/GatheringCompleteModal";
 import GatheringItem, {
   GatheringCardProps,
 } from "@/components/Card/GatheringItem";
-import DayPicker from "@/components/DayPicker";
 const MOCK_GATHERINGS: (GatheringCardProps & { id: number })[] = [
   {
     id: 1,
@@ -49,6 +49,7 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      <GatheringCompleteModal />
     </>
   );
 }
