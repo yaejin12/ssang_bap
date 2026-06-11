@@ -13,8 +13,6 @@ export type GatheringFormValues = {
   headcount: number;
 };
 
-export type StepHeaderContent = { title: string; sub: string };
-
 export type SearchResult = {
   placeId: string;
   name: string;
