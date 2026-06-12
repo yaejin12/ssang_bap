@@ -1,8 +1,9 @@
-import { NextRequest } from "next/server";
+import { cookies } from "next/headers";
 import { verifyToken } from "./jwt";
 
-export async function getAuthUser(req: NextRequest): Promise<bigint | null> {
-  const token = req.cookies.get("access_token")?.value;
+export async function getAuthUser(): Promise<bigint | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("access_token")?.value;
   if (!token) return null;
   try {
     const payload = await verifyToken(token);

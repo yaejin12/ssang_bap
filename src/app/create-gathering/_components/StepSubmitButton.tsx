@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setCreatedId } from "@/store/slices/gatheringSlice";
 import CompleteModal from "@/components/Modal/CompleteModal";
+import { createGatheringAction } from "@/feature/gathering/actions/createGathering.action";
 
 const STEP_FIELDS: Record<number, (keyof GatheringFormValues)[]> = {
   1: ["date", "time"],
@@ -39,7 +40,7 @@ function StepSubmitButton({ currentStep }: Props) {
   const onSubmitCreateGathering = async (data: GatheringFormValues) => {
     if (isLoading) return;
     const { restaurant, date, time, headcount, intro } = data;
-    if (!date) return;
+    if (!date || !restaurant) return;
 
     setIsLoading(true);
 
@@ -50,30 +51,22 @@ function StepSubmitButton({ currentStep }: Props) {
       String(date.getDate()).padStart(2, "0"),
     ].join("-");
 
-    const formData = {
-      restaurant: restaurant,
-      intro: intro,
-      meeting_at: `${dateStr}T${time}:00`,
-      max_members: headcount,
-    };
-
     try {
-      const res = await fetch("/api/gatherings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+      const result = await createGatheringAction({
+        restaurant,
+        intro,
+        meeting_at: `${dateStr}T${time}:00`,
+        max_members: headcount,
       });
 
-      const data = await res.json();
-
-      if (res.ok) {
-        dispatch(setCreatedId(data.id));
+      if (result.success) {
+        dispatch(setCreatedId(result.id));
         router.push("/");
       } else {
-        setError(data.error || "모임 생성에 실패했습니다.");
+        setError(result.error || "모임 생성에 실패했습니다.");
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
       setError("네트워크 오류가 발생했습니다.");
     } finally {
       setIsLoading(false);
@@ -82,7 +75,6 @@ function StepSubmitButton({ currentStep }: Props) {
   // 함수 =======
   const handleNext = () => {
     if (currentStep === 4) {
-      // /api/gatherings
       handleSubmit(onSubmitCreateGathering)();
     } else {
       pushValue(String(currentStep + 1));
