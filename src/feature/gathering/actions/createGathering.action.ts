@@ -37,7 +37,8 @@ export async function createGatheringAction(
     return { success: false, error: "과거 날짜는 선택할 수 없습니다." };
   }
 
-  if (max_members < 2 || max_members > 8) {
+  const maxMembers = Number(max_members);
+  if (isNaN(maxMembers) || maxMembers < 2 || maxMembers > 8) {
     return { success: false, error: "인원은 2~8명 사이여야 합니다." };
   }
 
@@ -52,7 +53,7 @@ export async function createGatheringAction(
       title: name,
       description: intro,
       meetingAt,
-      maxMembers: max_members,
+      maxMembers,
       placeId,
       placeName: name,
       placeLat: lat,
