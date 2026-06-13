@@ -6,7 +6,7 @@ export const TIME_OPTIONS = Array.from(
   (_, i) => `${String(i + 9).padStart(2, "0")}:00`,
 );
 // 모임 인원 (1명)
-export const PEOPLE_OPTIONS = Array.from({ length: 7 }, (_, i) => `${i + 2}`);
+export const PEOPLE_OPTIONS = Array.from({ length: 7 }, (_, i) => i + 2);
 
 export const STEP_HEADERS: Record<number, StepHeaderContent> = {
   1: {
