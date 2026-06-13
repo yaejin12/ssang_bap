@@ -22,7 +22,7 @@ function DateFilterModal({
   onDateSelect,
 }: DateFilterModalProps) {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  const [selectedPeople, setSelectedPeople] = useState<string | null>(null);
+  const [selectedPeople, setSelectedPeople] = useState<number | null>(null);
 
   const handleSelect = (date: Date | undefined) => {
     onDateSelect(date);
@@ -42,10 +42,11 @@ function DateFilterModal({
             {TIME_OPTIONS.map((time) => (
               <OptionChip
                 key={time}
-                name="filter-time"
+                name="time"
                 value={time}
                 label={time}
                 shape="square"
+                className="font-roboto"
                 checked={selectedTime === time}
                 onChange={() => setSelectedTime(time)}
               />
@@ -56,15 +57,16 @@ function DateFilterModal({
           <div className="text-sub-title">인원</div>
           <ul
             role="radiogroup"
-            className="flex gap-2 mt-2 overflow-x-auto scrollbar-hide"
+            className="flex gap-1 mt-2 overflow-x-auto scrollbar-hide"
           >
             {PEOPLE_OPTIONS.map((people) => (
               <OptionChip
                 key={people}
-                name="filter-people"
+                name="headcount"
                 value={people}
-                label={people}
+                label={`${people}명`}
                 shape="square"
+                className="font-roboto px-3.5"
                 checked={selectedPeople === people}
                 onChange={() => setSelectedPeople(people)}
               />

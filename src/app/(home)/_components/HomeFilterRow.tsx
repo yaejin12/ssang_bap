@@ -6,7 +6,7 @@ import FilterChip from "@/components/FilterChips/FilterChip";
 import SortModal from "@/components/Modal/SortModal";
 import DateFilterModal from "@/components/Modal/DateFilterModal";
 import useSearchParam from "@/hooks/useSearchParam";
-import { DEFAULT_HOME_SORT, HOME_SORT_OPTIONS } from "../_constants/sort";
+import { DEFAULT_HOME_SORT, HOME_SORT_OPTIONS } from "@/constants/home";
 
 function parseDateParam(param: string | null): Date | undefined {
   if (!param) return undefined;

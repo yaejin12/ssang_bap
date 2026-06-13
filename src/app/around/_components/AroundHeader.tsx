@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Input from "@/components/Input";
 import useSearchParam from "@/hooks/useSearchParam";
-import { LIST_ANIM_DURATION_MS } from "../_constants/animation";
+import { LIST_ANIM_DURATION_MS } from "@/constants/around";
 
 function AroundHeader() {
   const { value } = useSearchParam("type", "");

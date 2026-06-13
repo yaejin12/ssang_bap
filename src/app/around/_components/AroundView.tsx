@@ -4,7 +4,7 @@ import MapView from "@/components/Map";
 import RestaurantList from "./RestaurantList";
 import AroundFilterRow from "./AroundFilterRow";
 import useSearchParam from "@/hooks/useSearchParam";
-import { LIST_ANIM_TRANSITION } from "../_constants/animation";
+import { LIST_ANIM_TRANSITION } from "@/constants/around";
 
 export default function AroundView() {
   const { value } = useSearchParam("type", "");

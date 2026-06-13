@@ -1,9 +1,9 @@
 "use client";
 import { Suspense, useState } from "react";
 import FilterChip from "@/components/FilterChips/FilterChip";
-import { Around_SORT_OPTIONS, DEFAULT_AROUND_SORT } from "../_constants/sort";
 import useSearchParam from "@/hooks/useSearchParam";
 import SortModal from "@/components/Modal/SortModal";
+import { Around_SORT_OPTIONS, DEFAULT_AROUND_SORT } from "@/constants/around";
 
 function AroundFilterRowInner() {
   const [isSortOpen, setIsSortOpen] = useState(false);

@@ -43,7 +43,7 @@ function GatheringItem({
       </div>
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
-          <h3 className="text-sub-title mb-1.5 leading-none truncate">
+          <h3 className="text-[16px] font-bold mb-1.5 leading-none truncate">
             {restaurantName}
           </h3>
           <p className="text-[14px] font-normal truncate text-text-tertiary">

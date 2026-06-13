@@ -79,7 +79,8 @@ export function useNearbyRestaurants() {
         dispatch(setCenter({ lat, lng }));
         searchNearby(lat, lng);
       },
-      (error) => console.error("위치 권한 오류:", error),
+      (error) =>
+        console.error("위치 권한 오류:", error.code, error.message),
     );
   };
 
